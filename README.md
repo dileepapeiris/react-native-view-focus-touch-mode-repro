@@ -115,3 +115,5 @@ The "after" run below used the same app built with React Native from source (the
 | [after/01-launch.png](media/after/01-launch.png) … [after/09-focus-moves-between-targets.png](media/after/09-focus-moves-between-targets.png) | one screenshot per step with the fix; 09 is an extra check that focus survives a tap on empty space and moves between the two targets |
 | [after/log.txt](media/after/log.txt) | focus holder after every step with the fix |
 | [after.mp4](media/after.mp4), [after.gif](media/after.gif) | screen recording of both flows with the fix |
+
+<img src="media/before.gif" width="300" alt="Before" /> <img src="media/after.gif" width="300" alt="After" />
