@@ -81,3 +81,11 @@ Tap flow (steps 1 to 3), then a fresh launch with Tab, Enter and a tap:
 
 After a tap the window is in touch mode, and Android's `View.requestFocus` refuses a view that is focusable but not focusable in touch mode. A `Pressable` or `focusable` `View` is exactly that, so the request is dropped. An `EditText` is focusable in touch mode, so the `TextInput` case works. A hardware key leaves touch mode, so the request succeeds from Enter, and the next tap re-enters touch mode and clears focus from the view again.
 
+## Workaround
+
+There is no prop that makes a `View` focusable in touch mode. From JavaScript, focusing a `TextInput` is the only `focus()` call that works after a tap. On the native side the request would need `isFocusableInTouchMode = true` on the view before `requestFocus`, as `ReactEditText` already has; that change is not verified in this repository.
+
+## Notes
+
+- The release build is used so no Metro server is needed; the debug build on this machine picked up another project's Metro on port 8081.
+- `tools/ui.py` reads the view tree with `uiautomator dump` to find tap points by `accessibilityLabel` and to read the `focused` attribute, so the focus readings do not depend on the app's own state.
