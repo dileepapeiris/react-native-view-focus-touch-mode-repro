@@ -1,10 +1,18 @@
 import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type TextInput as TextInputType,
+} from 'react-native';
 
 type Target = 'none' | 'view target' | 'text input target';
 
 function App() {
   const viewTarget = useRef<View>(null);
+  const inputTarget = useRef<TextInputType>(null);
   const [focused, setFocused] = useState<Target>('none');
 
   return (
@@ -31,6 +39,16 @@ function App() {
         style={[styles.target, focused === 'view target' && styles.focusedTarget]}>
         <Text style={styles.label}>view target</Text>
       </Pressable>
+
+      <TextInput
+        ref={inputTarget}
+        accessibilityLabel="text input target"
+        onFocus={() => setFocused('text input target')}
+        onBlur={() => setFocused(f => (f === 'text input target' ? 'none' : f))}
+        placeholder="text input target"
+        showSoftInputOnFocus={false}
+        style={[styles.target, focused === 'text input target' && styles.focusedTarget]}
+      />
     </View>
   );
 }
