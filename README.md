@@ -55,3 +55,17 @@ Which view holds focus after each step, read with `uiautomator dump` ([media/bef
 
 The same `onPress` focuses the view from Enter and not from a tap, a delay does not help, and after the keyboard path a tap takes the focus away again.
 
+## Media
+
+| File | What it is |
+| --- | --- |
+| [tap-vs-enter.png](media/tap-vs-enter.png) | after tapping "1. focus() the view" (left, nothing focused) next to after Enter on the same button (right, view target focused) |
+| [tap-flow.png](media/tap-flow.png) | the four tap-flow screenshots side by side |
+| [before/01-launch.png](media/before/01-launch.png) … [before/08-tap-again.png](media/before/08-tap-again.png) | one screenshot per step, both flows |
+| [before/log.txt](media/before/log.txt) | focus holder and status line after every step |
+| [before.mp4](media/before.mp4) | screen recording of both flows |
+| [before.gif](media/before.gif) | the same recording as a GIF |
+| [results.txt](media/results.txt), [versions.txt](media/versions.txt) | results table and environment |
+
+![After a tap nothing is focused; after Enter the view target is focused](media/tap-vs-enter.png)
+
