@@ -39,3 +39,19 @@ For the keyboard path, start the app again and press Tab, then Enter, on a hardw
 - `view target` and `text input target` turn pink while focused.
 - The last lines log which handler ran.
 
+## Results
+
+Which view holds focus after each step, read with `uiautomator dump` ([media/before/log.txt](media/before/log.txt)).
+
+| Step | Focus holder | Expected |
+| --- | --- | --- |
+| launch | nothing | nothing |
+| tap "1. focus() the view" | **nothing** | view target |
+| tap "2. focus() the text input" | text input target | text input target |
+| tap "3. focus() the view after 500 ms" | **text input target**, unchanged | view target |
+| fresh launch, Tab | "1. focus() the view" button | that button |
+| Enter on the button | view target | view target |
+| tap the button again | **nothing** | view target |
+
+The same `onPress` focuses the view from Enter and not from a tap, a delay does not help, and after the keyboard path a tap takes the focus away again.
+
