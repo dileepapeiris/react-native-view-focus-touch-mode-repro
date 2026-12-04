@@ -69,3 +69,9 @@ The same `onPress` focuses the view from Enter and not from a tap, a delay does 
 
 ![After a tap nothing is focused; after Enter the view target is focused](media/tap-vs-enter.png)
 
+## Recording
+
+Tap flow (steps 1 to 3), then a fresh launch with Tab, Enter and a tap:
+
+<img src="media/before.gif" width="320" alt="Both flows on the Android 17 emulator" />
+
