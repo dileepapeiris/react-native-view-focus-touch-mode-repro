@@ -14,6 +14,9 @@ function App() {
   const viewTarget = useRef<View>(null);
   const inputTarget = useRef<TextInputType>(null);
   const [focused, setFocused] = useState<Target>('none');
+  const [log, setLog] = useState<string[]>([]);
+
+  const note = (line: string) => setLog(l => [...l.slice(-5), line]);
 
   return (
     <View style={styles.screen}>
@@ -25,6 +28,7 @@ function App() {
       <Pressable
         accessibilityLabel="focus the view"
         onPress={() => {
+          note('focus() on the view');
           viewTarget.current?.focus();
         }}
         style={styles.button}>
@@ -34,6 +38,7 @@ function App() {
       <Pressable
         accessibilityLabel="focus the text input"
         onPress={() => {
+          note('focus() on the text input');
           inputTarget.current?.focus();
         }}
         style={styles.button}>
@@ -43,6 +48,7 @@ function App() {
       <Pressable
         accessibilityLabel="focus the view after a delay"
         onPress={() => {
+          note('focus() on the view in 500 ms');
           setTimeout(() => viewTarget.current?.focus(), 500);
         }}
         style={styles.button}>
@@ -67,6 +73,14 @@ function App() {
         showSoftInputOnFocus={false}
         style={[styles.target, focused === 'text input target' && styles.focusedTarget]}
       />
+
+      <View style={styles.log}>
+        {log.map((line, i) => (
+          <Text key={i} style={styles.logLine}>
+            {line}
+          </Text>
+        ))}
+      </View>
     </View>
   );
 }
@@ -95,6 +109,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   focusedTarget: { borderColor: '#d81b60', backgroundColor: '#fce4ec' },
+  log: { marginTop: 8, gap: 2 },
+  logLine: { color: '#555', fontSize: 13, fontFamily: 'monospace' },
 });
 
 export default App;
