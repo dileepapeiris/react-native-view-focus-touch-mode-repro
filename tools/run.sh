@@ -31,3 +31,8 @@ tap 'focus the view'; shot 02-tap-focus-view; read_focus "after tapping 1 (focus
 tap 'focus the text input'; shot 03-tap-focus-input; read_focus "after tapping 2 (focus() the text input)"
 tap 'focus the view after a delay' 2; shot 04-tap-focus-view-delayed; read_focus "after tapping 3 (focus() the view after 500 ms)"
 
+say "== hardware key flow, fresh launch =="
+launch; shot 05-launch
+adb shell input keyevent KEYCODE_TAB; sleep 1; shot 06-tab; read_focus "after Tab"
+adb shell input keyevent KEYCODE_ENTER; sleep 1.2; shot 07-enter; read_focus "after Enter on 1 (focus() the view)"
+tap 'focus the view'; shot 08-tap-again; read_focus "after tapping 1 again"
