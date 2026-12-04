@@ -1,0 +1,17 @@
+#!/bin/bash
+# Runs the tap flow and the hardware-key flow on the attached emulator, saving a screenshot after each
+# step into media/<name>/ and the focus readings into media/<name>/log.txt.
+# Usage: tools/run.sh <name>
+set -u
+cd "$(dirname "$0")/.."
+NAME=${1:-run}
+OUT=media/$NAME
+PKG=com.reproducerapp
+mkdir -p "$OUT"
+: > "$OUT/log.txt"
+
+say() { echo "$*" | tee -a "$OUT/log.txt"; }
+ui() { python3 -I tools/ui.py "$@"; }
+shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
+read_focus() { say "  $1: focus is on $(ui focused); the screen says \"$(ui status)\""; }
+tap() { read -r x y < <(ui center "$1"); adb shell input tap "$x" "$y"; sleep "${2:-1.2}"; }
