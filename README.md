@@ -16,3 +16,17 @@ Reproduced on 12/04/26 on an Android 17 emulator with react-native 0.88.1 (relea
 
 Full details: [media/versions.txt](media/versions.txt).
 
+## Run it
+
+```sh
+cd ReproducerApp && yarn install
+cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+Use `x86_64` instead of `arm64-v8a` on an Intel emulator. Then open the app and tap "1. focus() the view": the "view target" box should turn pink and the status line should say `focused now: view target`. It stays grey. Tap "2. focus() the text input" for comparison.
+
+For the keyboard path, start the app again and press Tab, then Enter, on a hardware keyboard (or `adb shell input keyevent KEYCODE_TAB` and `KEYCODE_ENTER`): "view target" turns pink.
+
+`tools/run.sh <name>` does both flows on the attached device, saves a screenshot after every step to `media/<name>/` and writes which view holds focus (read with `uiautomator dump`) to `media/<name>/log.txt`. `tools/record.sh <name>` records the screen while it runs.
+
