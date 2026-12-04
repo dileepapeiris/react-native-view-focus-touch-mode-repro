@@ -1,0 +1,21 @@
+diff --git a/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/ReactViewGroup.kt b/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/ReactViewGroup.kt
+index e0cc0032..e702d351 100644
+--- a/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/ReactViewGroup.kt
++++ b/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/ReactViewGroup.kt
+@@ -578,10 +578,13 @@ public open class ReactViewGroup public constructor(context: Context?) :
+   }
+ 
+   internal fun requestFocusFromJS() {
+-    if (isAttachedToWindow) {
+-      super.requestFocus(FOCUS_DOWN, null)
+-    } else {
++    if (!isAttachedToWindow) {
+       focusOnAttach = true
++    } else if (isFocusable) {
++      val focusableInTouchMode = isFocusableInTouchMode
++      isFocusableInTouchMode = true
++      super.requestFocus(FOCUS_DOWN, null)
++      isFocusableInTouchMode = focusableInTouchMode
+     }
+   }
+ 
