@@ -1,0 +1,11 @@
+device: sdk_gphone64_arm64, Android 17 (API 37)
+react-native 0.88.1, enableImperativeFocus on
+== tap flow, fresh launch ==
+  at launch: focus is on (nothing focused); the screen says "focused: none"
+  after tapping 1 (focus() the view): focus is on view target; the screen says "focused: view target"
+  after tapping 2 (focus() the text input): focus is on text input target; the screen says "focused: text input target"
+  after tapping 3 (focus() the view after 500 ms): focus is on view target; the screen says "focused: view target"
+== hardware key flow, fresh launch ==
+  after Tab: focus is on focus the view; the screen says "focused: none"
+  after Enter on 1 (focus() the view): focus is on view target; the screen says "focused: view target"
+  after tapping 1 again: focus is on view target; the screen says "focused: view target"
