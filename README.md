@@ -30,3 +30,12 @@ For the keyboard path, start the app again and press Tab, then Enter, on a hardw
 
 `tools/run.sh <name>` does both flows on the attached device, saves a screenshot after every step to `media/<name>/` and writes which view holds focus (read with `uiautomator dump`) to `media/<name>/log.txt`. `tools/record.sh <name>` records the screen while it runs.
 
+## What the screen shows
+
+- `focused now: …` is updated by `onFocus`/`onBlur` of the two targets.
+- `1. focus() the view` calls `focus()` on the "view target" `Pressable`.
+- `2. focus() the text input` calls `focus()` on the "text input target" `TextInput`.
+- `3. focus() the view after 500 ms` calls `focus()` on the view from a `setTimeout`, to rule out timing.
+- `view target` and `text input target` turn pink while focused.
+- The last lines log which handler ran.
+
