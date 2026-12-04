@@ -1,0 +1,8 @@
+react/react-native#60195 reproduction, 12/04/26
+
+Emulator: Medium_Phone_API_37.0 (sdk_gphone64_arm64), Android 17 (API 37), 1080x2400 at 420 dpi
+react-native 0.88.1 (new architecture, Hermes), react 19.3.0
+Feature flag: enableImperativeFocus = true via ReactNativeFeatureFlags.dangerouslyForceOverride in MainApplication.kt
+Build: release APK, arm64-v8a, Gradle 9.4.1, Kotlin 2.2.0, compileSdk 37, targetSdk 36
+Host: macOS, node v26.13.1, yarn 1.22.22, OpenJDK 17.0.20.1
+@react-native-community/cli 20.2.0
