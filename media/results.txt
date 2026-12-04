@@ -1,0 +1,19 @@
+react/react-native#60195 - which view holds focus after each step (uiautomator dump), 12/04/26
+Android 17 emulator, react-native 0.88.1, enableImperativeFocus on, release APK.
+
+Tap flow (fresh launch, every step is a tap)
+  Step                                          Focus holder          Screen status line
+  launch                                        nothing               focused: none
+  tap "1. focus() the view"                     nothing               focused: none         <- bug
+  tap "2. focus() the text input"               text input target     focused: text input target
+  tap "3. focus() the view after 500 ms"        text input target     focused: text input target  <- the view never takes it
+
+Hardware key flow (fresh launch)
+  Step                                          Focus holder          Screen status line
+  Tab                                           "focus the view" button   focused: none
+  Enter on "1. focus() the view"                view target           focused: view target  <- same handler, works
+  tap "1. focus() the view" again               nothing               focused: none         <- touch mode again
+
+Reading: the same onPress that focuses the view when it runs from Enter does nothing when it runs
+from a tap, and a delay does not help. A TextInput target is focused from a tap, because an EditText
+is focusable in touch mode while a plain View is not.
