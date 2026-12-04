@@ -26,3 +26,6 @@ if cmd == 'center':
             break
     else:
         sys.exit(f'no node labelled {arg!r}')
+elif cmd == 'focused':
+    names = [n.get('content-desc') or n.get('text') for n in root.iter('node') if n.get('focused') == 'true']
+    print(', '.join(n for n in names if n) or '(nothing focused)')
