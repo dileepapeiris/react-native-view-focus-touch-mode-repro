@@ -15,6 +15,15 @@ function App() {
       </Text>
 
       <Pressable
+        accessibilityLabel="focus the view"
+        onPress={() => {
+          viewTarget.current?.focus();
+        }}
+        style={styles.button}>
+        <Text style={styles.label}>1. focus() the view</Text>
+      </Pressable>
+
+      <Pressable
         ref={viewTarget}
         accessibilityLabel="view target"
         onFocus={() => setFocused('view target')}
@@ -30,6 +39,13 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#fff', padding: 24, paddingTop: 64, gap: 14 },
   title: { color: '#111', fontSize: 20, fontWeight: '700' },
   status: { color: '#b45309', fontSize: 16, fontFamily: 'monospace' },
+  button: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#e5e7eb',
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    borderRadius: 6,
+  },
   label: { color: '#111', fontSize: 16 },
   target: {
     alignSelf: 'flex-start',
