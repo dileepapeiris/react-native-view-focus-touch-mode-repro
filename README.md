@@ -107,3 +107,11 @@ The "after" run below used the same app built with React Native from source (the
 | tap button 1 again | nothing | **view target** |
 
 ![After tapping "1. focus() the view": before on the left, after on the right](media/before-vs-after-tap.png)
+
+| File | What it is |
+| --- | --- |
+| [before-vs-after-tap.png](media/before-vs-after-tap.png) | after tapping button 1, before (left) and after (right) |
+| [after-tap-flow.png](media/after-tap-flow.png) | the four tap-flow screenshots with the fix |
+| [after/01-launch.png](media/after/01-launch.png) … [after/09-focus-moves-between-targets.png](media/after/09-focus-moves-between-targets.png) | one screenshot per step with the fix; 09 is an extra check that focus survives a tap on empty space and moves between the two targets |
+| [after/log.txt](media/after/log.txt) | focus holder after every step with the fix |
+| [after.mp4](media/after.mp4), [after.gif](media/after.gif) | screen recording of both flows with the fix |
