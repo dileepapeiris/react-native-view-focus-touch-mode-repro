@@ -25,3 +25,9 @@ launch() {
 say "device: $(adb shell getprop ro.product.model | tr -d '\r'), Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r'))"
 say "react-native $(node -p "require('./ReproducerApp/node_modules/react-native/package.json').version"), enableImperativeFocus on"
 
+say "== tap flow, fresh launch =="
+launch; shot 01-launch; read_focus "at launch"
+tap 'focus the view'; shot 02-tap-focus-view; read_focus "after tapping 1 (focus() the view)"
+tap 'focus the text input'; shot 03-tap-focus-input; read_focus "after tapping 2 (focus() the text input)"
+tap 'focus the view after a delay' 2; shot 04-tap-focus-view-delayed; read_focus "after tapping 3 (focus() the view after 500 ms)"
+
