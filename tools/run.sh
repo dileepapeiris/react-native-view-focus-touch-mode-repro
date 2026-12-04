@@ -15,3 +15,10 @@ ui() { python3 -I tools/ui.py "$@"; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 read_focus() { say "  $1: focus is on $(ui focused); the screen says \"$(ui status)\""; }
 tap() { read -r x y < <(ui center "$1"); adb shell input tap "$x" "$y"; sleep "${2:-1.2}"; }
+launch() {
+  adb shell am force-stop $PKG
+  adb shell am start -n $PKG/.MainActivity > /dev/null
+  for _ in $(seq 1 30); do ui center 'focus the view' > /dev/null 2>&1 && break; sleep 1; done
+  sleep 1.5
+}
+
