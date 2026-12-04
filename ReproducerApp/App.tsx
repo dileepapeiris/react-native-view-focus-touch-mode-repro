@@ -1,18 +1,17 @@
-import { useRef, useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
 import {
   Pressable,
   StyleSheet,
   Text,
   TextInput,
   View,
-  type TextInput as TextInputType,
 } from 'react-native';
 
 type Target = 'none' | 'view target' | 'text input target';
 
 function App() {
-  const viewTarget = useRef<View>(null);
-  const inputTarget = useRef<TextInputType>(null);
+  const viewTarget = useRef<ComponentRef<typeof View>>(null);
+  const inputTarget = useRef<ComponentRef<typeof TextInput>>(null);
   const [focused, setFocused] = useState<Target>('none');
   const [log, setLog] = useState<string[]>([]);
 
