@@ -75,3 +75,9 @@ Tap flow (steps 1 to 3), then a fresh launch with Tab, Enter and a tap:
 
 <img src="media/before.gif" width="320" alt="Both flows on the Android 17 emulator" />
 
+## Likely cause
+
+`focus()` on a non-`TextInput` sends the `focus` view command when `enableImperativeFocus` is on ([ReactNativeElement.js](https://github.com/react/react-native/blob/v0.88.1/packages/react-native/src/private/webapis/dom/nodes/ReactNativeElement.js)). `ReactViewManager` turns it into `ReactViewGroup.requestFocusFromJS()`, which calls `requestFocus(FOCUS_DOWN, null)` ([ReactViewGroup.kt](https://github.com/react/react-native/blob/v0.88.1/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/ReactViewGroup.kt)).
+
+After a tap the window is in touch mode, and Android's `View.requestFocus` refuses a view that is focusable but not focusable in touch mode. A `Pressable` or `focusable` `View` is exactly that, so the request is dropped. An `EditText` is focusable in touch mode, so the `TextInput` case works. A hardware key leaves touch mode, so the request succeeds from Enter, and the next tap re-enters touch mode and clears focus from the view again.
+
