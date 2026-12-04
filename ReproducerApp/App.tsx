@@ -32,6 +32,15 @@ function App() {
       </Pressable>
 
       <Pressable
+        accessibilityLabel="focus the text input"
+        onPress={() => {
+          inputTarget.current?.focus();
+        }}
+        style={styles.button}>
+        <Text style={styles.label}>2. focus() the text input</Text>
+      </Pressable>
+
+      <Pressable
         ref={viewTarget}
         accessibilityLabel="view target"
         onFocus={() => setFocused('view target')}
