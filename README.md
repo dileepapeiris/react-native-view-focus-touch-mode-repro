@@ -28,7 +28,7 @@ Use `x86_64` instead of `arm64-v8a` on an Intel emulator. Then open the app and 
 
 For the keyboard path, start the app again and press Tab, then Enter, on a hardware keyboard (or `adb shell input keyevent KEYCODE_TAB` and `KEYCODE_ENTER`): "view target" turns pink.
 
-`tools/run.sh <name>` does both flows on the attached device, saves a screenshot after every step to `media/<name>/` and writes which view holds focus (read with `uiautomator dump`) to `media/<name>/log.txt`. `tools/record.sh <name>` records the screen while it runs.
+`./reproduce.sh` does all of this on the attached device and then runs the flows below. `tools/run.sh <name>` does both flows on the attached device, saves a screenshot after every step to `media/<name>/` and writes which view holds focus (read with `uiautomator dump`) to `media/<name>/log.txt`. `tools/record.sh <name>` records the screen while it runs.
 
 ## What the screen shows
 
