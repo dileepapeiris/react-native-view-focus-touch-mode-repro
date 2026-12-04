@@ -26,5 +26,11 @@ class MainApplication : Application(), ReactApplication {
   override fun onCreate() {
     super.onCreate()
     loadReactNative(this)
+    // Stable flags plus enableImperativeFocus, so ref.focus() on a View sends the "focus" view command.
+    ReactNativeFeatureFlags.dangerouslyForceOverride(
+      object : ReactNativeFeatureFlagsProvider by ReactNativeFeatureFlagsOverrides_RNOSS_Stable_Android() {
+        override fun enableImperativeFocus(): Boolean = true
+      }
+    )
   }
 }
