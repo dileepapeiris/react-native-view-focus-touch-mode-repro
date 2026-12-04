@@ -41,6 +41,15 @@ function App() {
       </Pressable>
 
       <Pressable
+        accessibilityLabel="focus the view after a delay"
+        onPress={() => {
+          setTimeout(() => viewTarget.current?.focus(), 500);
+        }}
+        style={styles.button}>
+        <Text style={styles.label}>3. focus() the view after 500 ms</Text>
+      </Pressable>
+
+      <Pressable
         ref={viewTarget}
         accessibilityLabel="view target"
         onFocus={() => setFocused('view target')}
