@@ -29,3 +29,9 @@ if cmd == 'center':
 elif cmd == 'focused':
     names = [n.get('content-desc') or n.get('text') for n in root.iter('node') if n.get('focused') == 'true']
     print(', '.join(n for n in names if n) or '(nothing focused)')
+elif cmd == 'status':
+    for node in root.iter('node'):
+        desc = node.get('content-desc') or ''
+        if desc.startswith('focused: '):
+            print(desc)
+            break
