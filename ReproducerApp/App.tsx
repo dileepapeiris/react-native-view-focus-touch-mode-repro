@@ -1,11 +1,5 @@
 import { type ComponentRef, useRef, useState } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 type Target = 'none' | 'view target' | 'text input target';
 
@@ -30,7 +24,8 @@ function App() {
           note('focus() on the view');
           viewTarget.current?.focus();
         }}
-        style={styles.button}>
+        style={styles.button}
+      >
         <Text style={styles.label}>1. focus() the view</Text>
       </Pressable>
 
@@ -40,7 +35,8 @@ function App() {
           note('focus() on the text input');
           inputTarget.current?.focus();
         }}
-        style={styles.button}>
+        style={styles.button}
+      >
         <Text style={styles.label}>2. focus() the text input</Text>
       </Pressable>
 
@@ -50,7 +46,8 @@ function App() {
           note('focus() on the view in 500 ms');
           setTimeout(() => viewTarget.current?.focus(), 500);
         }}
-        style={styles.button}>
+        style={styles.button}
+      >
         <Text style={styles.label}>3. focus() the view after 500 ms</Text>
       </Pressable>
 
@@ -59,7 +56,11 @@ function App() {
         accessibilityLabel="view target"
         onFocus={() => setFocused('view target')}
         onBlur={() => setFocused(f => (f === 'view target' ? 'none' : f))}
-        style={[styles.target, focused === 'view target' && styles.focusedTarget]}>
+        style={[
+          styles.target,
+          focused === 'view target' && styles.focusedTarget,
+        ]}
+      >
         <Text style={styles.label}>view target</Text>
       </Pressable>
 
@@ -70,7 +71,10 @@ function App() {
         onBlur={() => setFocused(f => (f === 'text input target' ? 'none' : f))}
         placeholder="text input target"
         showSoftInputOnFocus={false}
-        style={[styles.target, focused === 'text input target' && styles.focusedTarget]}
+        style={[
+          styles.target,
+          focused === 'text input target' && styles.focusedTarget,
+        ]}
       />
 
       <View style={styles.log}>
@@ -85,7 +89,13 @@ function App() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#fff', padding: 24, paddingTop: 64, gap: 14 },
+  screen: {
+    flex: 1,
+    backgroundColor: '#fff',
+    padding: 24,
+    paddingTop: 64,
+    gap: 14,
+  },
   title: { color: '#111', fontSize: 20, fontWeight: '700' },
   status: { color: '#b45309', fontSize: 16, fontFamily: 'monospace' },
   button: {
