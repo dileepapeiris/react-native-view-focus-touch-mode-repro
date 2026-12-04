@@ -89,3 +89,21 @@ There is no prop that makes a `View` focusable in touch mode. From JavaScript, f
 
 - The release build is used so no Metro server is needed; the debug build on this machine picked up another project's Metro on port 8081.
 - `tools/ui.py` reads the view tree with `uiautomator dump` to find tap points by `accessibilityLabel` and to read the `focused` attribute, so the focus readings do not depend on the app's own state.
+
+## Fix
+
+Fix PR: [react/react-native#60529](https://github.com/react/react-native/pull/60529).
+
+`requestFocusFromJS()` marks the view focusable in touch mode for the duration of the request and restores the previous value afterwards; a view that is not focusable is left alone. The change is in [patches/react-native-view-focus-touch-mode.diff](patches/react-native-view-focus-touch-mode.diff).
+
+The "after" run below used the same app built with React Native from source (the `includeBuild('../node_modules/react-native')` block from [How to Build from Source](https://reactnative.dev/contributing/how-to-build-from-source) in `android/settings.gradle`) with that patch applied to `node_modules/react-native`. Everything else, including the emulator and the scripts, is the same as the run above.
+
+| Step | Before | After |
+| --- | --- | --- |
+| tap "1. focus() the view" | nothing | **view target** |
+| tap "2. focus() the text input" | text input target | text input target |
+| tap "3. focus() the view after 500 ms" | text input target, unchanged | **view target** |
+| fresh launch, Tab, Enter on button 1 | view target | view target |
+| tap button 1 again | nothing | **view target** |
+
+![After tapping "1. focus() the view": before on the left, after on the right](media/before-vs-after-tap.png)
