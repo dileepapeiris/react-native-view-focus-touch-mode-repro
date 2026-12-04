@@ -22,3 +22,6 @@ launch() {
   sleep 1.5
 }
 
+say "device: $(adb shell getprop ro.product.model | tr -d '\r'), Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r'))"
+say "react-native $(node -p "require('./ReproducerApp/node_modules/react-native/package.json').version"), enableImperativeFocus on"
+
