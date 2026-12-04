@@ -19,7 +19,7 @@ function App() {
         accessibilityLabel="view target"
         onFocus={() => setFocused('view target')}
         onBlur={() => setFocused(f => (f === 'view target' ? 'none' : f))}
-        style={styles.target}>
+        style={[styles.target, focused === 'view target' && styles.focusedTarget]}>
         <Text style={styles.label}>view target</Text>
       </Pressable>
     </View>
@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
     color: '#111',
     fontSize: 16,
   },
+  focusedTarget: { borderColor: '#d81b60', backgroundColor: '#fce4ec' },
 });
 
 export default App;
